@@ -1,0 +1,200 @@
+:root {
+    /* Paleta de colores original */
+    --midnight-violet: #30011E;
+    --tea-green: #D7FCD4;
+    --celadon: #B6CCA1;
+    --dark-goldenrod: #B68F40;
+    --off-white: #FFF8F0;
+    /* Nuevo color para blancos puros */
+    --pure-white: #FFFFFF;
+}
+
+body {
+    /* CAMBIO 1: Fuente Georgia (serif) */
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 0;
+    background-color: var(--off-white);
+    color: var(--midnight-violet);
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--midnight-violet);
+    /* CAMBIO 2: Texto blanco puro en la cabecera */
+    color: var(--pure-white);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.8em; /* Un poco más grande para la nueva fuente */
+    font-weight: 700;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 1.2em;
+    opacity: 0.9;
+    font-style: italic; /* Un toque elegante para Georgia */
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.summary-box {
+    text-align: center;
+    padding: 30px;
+    margin-bottom: 40px;
+    /* CAMBIO 3: Fondo blanco puro para evitar confusión con el verde */
+    background-color: var(--pure-white);
+    border-radius: 12px;
+    /* Sombra un poco más marcada para que resalte sobre el fondo crema */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    color: var(--midnight-violet);
+    border: 1px solid rgba(48, 1, 30, 0.1); /* Borde sutil */
+}
+
+.summary-box h2 {
+    margin-top: 0;
+    font-size: 2em;
+    color: var(--midnight-violet);
+}
+
+.summary-box p {
+    font-size: 1.2em;
+}
+
+#parking-list {
+    display: grid;
+    /* Forzar exactamente 5 columnas iguales para simetría 5x2 */
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 20px;
+    margin-top: 30px;
+}
+
+#parking-list h2 {
+    grid-column: 1 / -1; 
+    text-align: left;
+    font-size: 1.8em;
+    color: var(--midnight-violet);
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--celadon);
+    padding-bottom: 10px;
+}
+
+.spot {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-family: 'Roboto', sans-serif; /* Mantenemos Roboto en los cuadros para que los números se vean limpios, o puedes quitar esta línea para usar Georgia también aquí */
+}
+
+.spot:active {
+    transform: scale(0.98);
+}
+
+.status-available {
+    background-color: var(--tea-green);
+    color: var(--midnight-violet);
+    cursor: pointer;
+    border: 1px solid #c2eac0;
+}
+
+.status-available:hover {
+    background-color: #c9ebd8; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.status-occupied {
+    background-color: var(--dark-goldenrod); 
+    color: white;
+    cursor: default;
+    opacity: 0.95;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.spot h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.spot p {
+    margin: 5px 0;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.spot .time-status {
+    font-size: 0.85em;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+#instructions-section {
+    margin-top: 50px;
+    padding: 35px;
+    border-radius: 12px;
+    background-color: var(--celadon); 
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    color: var(--midnight-violet);
+    border: 1px solid #a3b990;
+}
+
+#instructions-section h3 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: var(--midnight-violet);
+    border-bottom: 2px solid var(--midnight-violet);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+#parking-map-container {
+    margin-top: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#parking-map-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 450px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+    border: 3px solid var(--pure-white);
+    background-color: var(--pure-white);
+}
+
+#parking-text-directions {
+    background-color: var(--off-white);
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 700px;
+    text-align: left;
+    border-left: 6px solid var(--dark-goldenrod);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+#parking-text-directions h4 {
+    margin-top: 0;
+    font-size: 1.3em;
+    color: var(--midnight-violet);
+    margin-bottom: 15px;
+}
+
+#direction-text-content {
+    font-size: 1.1em;
+}
